@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Security System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+
+body {
+
+    margin:0;
+    height:100vh;
+
+    background-image:
+    linear-gradient(
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.85)
+    ),
+    url("background.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    font-family:'Cairo',Arial,sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+}
+
+
+
+.box {
+
+    background:rgba(5,5,5,0.92);
+
+    width:90%;
+    max-width:450px;
+
+    padding:40px 30px;
+
+    border-radius:20px;
+
+    border:2px solid #00ff66;
+
+    box-shadow:
+    0 0 25px #00ff6655,
+    inset 0 0 20px #00ff6622;
+
+    backdrop-filter:blur(8px);
+
+}
+
+
+
+.logo {
+
+    font-size:42px;
+
+    font-weight:800;
+
+    color:#00ff66;
+
+    text-shadow:
+    0 0 10px #00ff66,
+    0 0 25px #00ff66;
+
+}
+
+
+
+#status {
+
+    margin:25px 0;
+
+    font-size:22px;
+
+    font-weight:800;
+
+    color:#fff;
+
+    text-shadow:
+    0 0 8px #00ff66;
+
+    animation:fade 1s infinite alternate;
+
+}
+
+
+
+.progress {
+
+    width:100%;
+
+    height:35px;
+
+    background:#111;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    border:1px solid #00ff66;
+
+}
+
+
+
+#bar {
+
+    height:100%;
+
+    width:0%;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        #00ff00,
+        #00ccff
+    );
+
+    color:#000;
+
+    line-height:35px;
+
+    font-weight:900;
+
+    transition:.3s;
+
+    box-shadow:
+    0 0 15px #00ff66;
+
+}
+
+
+
+.small {
+
+    margin-top:18px;
+
+    color:#aaa;
+
+    font-size:16px;
+
+    font-weight:600;
+
+}
+
+
+
+#final {
+
+    display:none;
+
+    font-size:36px;
+
+    font-weight:800;
+
+    color:#00ff66;
+
+    text-shadow:
+    0 0 10px #00ff66,
+    0 0 30px #00ff66;
+
+    animation:none;
+
+}
+
+
+
+@keyframes shake {
+
+0%{
+transform:translateX(0);
+}
+
+25%{
+transform:translateX(10px);
+}
+
+50%{
+transform:translateX(-10px);
+}
+
+75%{
+transform:translateX(10px);
+}
+
+100%{
+transform:translateX(0);
+}
+
+}
+
+
+
+@keyframes fade {
+
+from{
+opacity:.6;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="box">
+
+
+<div id="main">
+
+
+<div class="logo">
+Security System 
+</div>
+
+
+
+<div id="status">
+جاري بدا العملية
+</div>
+
+
+
+<div class="progress">
+
+<div id="bar">
+0%
+</div>
+
+</div>
+
+
+
+<div class="small">
+يرجى الانتظار قليلاً...
+</div>
+
+
+</div>
+
+
+
+
+<div id="final">
+
+ تم الاختراق بنجاح ويرجي العلم انك لم تدفع المبلغ المطلوب سيتم اغلاق الهاتف بعد 24 ساعة من الان
+
+<br>
+
+<span style="font-size:22px;color:#fff">
+
+دفع مبلغ 10000ج علي هذي المحفظه 01209339272 
+
+</span>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+let progress = 0;
+
+
+let messages = [
+
+"جاري اعطاء الصلاحيات اللازمة...",
+
+"جاري اختراق النظام والامان...",
+
+"جاري اختراق امان جوجل...",
+
+"جاري تثبيت ملفات السرية...",
+
+"ثواني قليلة وسيتم اعطاء المالك صلاحيات كاملة علي هاتفك...",
+
+];
+
+
+
+let bar =
+document.getElementById("bar");
+
+
+let status =
+document.getElementById("status");
+
+
+
+let timer =
+setInterval(()=>{
+
+
+progress++;
+
+
+bar.style.width =
+progress + "%";
+
+
+bar.innerHTML =
+progress + "%";
+
+
+
+if(progress == 20)
+status.innerHTML = messages[1];
+
+
+if(progress == 45)
+status.innerHTML = messages[2];
+
+
+if(progress == 75)
+status.innerHTML = messages[3];
+
+
+if(progress == 95)
+status.innerHTML = messages[4];
+
+
+
+if(progress >= 100){
+
+
+clearInterval(timer);
+
+
+
+setTimeout(()=>{
+
+
+document.getElementById("main").style.display="none";
+
+
+document.getElementById("final").style.display="block";
+
+
+},1200);
+
+
+
+}
+
+
+},80);
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
